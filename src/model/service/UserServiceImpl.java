@@ -72,6 +72,7 @@ public class UserServiceImpl implements UserService {
         if (updateRequestDto.profile() != null && !updateRequestDto.profile().isBlank()) {
             user.setProfile(updateRequestDto.profile());
         }
+        userDao.update(user);
 
         return userMapper.fromUserToUserResponseDto(user);
     }
